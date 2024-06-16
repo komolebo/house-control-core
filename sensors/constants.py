@@ -11,10 +11,10 @@ class SensorType(Enum):
 
 
 SENSOR_TYPE_CHOICES = (
-    (SensorType.DOORS, 'Doors'),
-    (SensorType.LEAK, 'Leak'),
-    (SensorType.PLUG, 'Plug'),
-    (SensorType.RELAY, 'Relay'),
-    (SensorType.MOTION, 'Motion'),
-    (SensorType.VALVE, 'Valve'),
+    (SensorType.DOORS.value, 'Doors'),
+    (SensorType.LEAK.value, 'Leak'),
+    (SensorType.PLUG.value, 'Plug'),
+    (SensorType.RELAY.value, 'Relay'),
+    (SensorType.MOTION.value, 'Motion'),
+    (SensorType.VALVE.value, 'Valve'),
 )
