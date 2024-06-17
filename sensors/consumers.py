@@ -1,6 +1,6 @@
 import json
 from channels.generic.websocket import WebsocketConsumer
-
+from .handlers import handle_ws_sensors_events
 
 class SensorsConsumer(WebsocketConsumer):
 
@@ -12,5 +12,7 @@ class SensorsConsumer(WebsocketConsumer):
 
     def receive(self, text_data=None, bytes_data=None):
         text_data_json = json.loads(text_data)
-        message = text_data_json['message']
-        print(f"received message {message}")
+        message_type = text_data_json.get('type')
+        message_data = text_data_json.get('data')
+        print(f"received message {message_type} -> {message_data}")
+        handle_ws_sensors_events(message_type, message_data)
