@@ -77,7 +77,7 @@ ASGI_APPLICATION = 'house_control.routing.application'
 CHANNEL_LAYERS = {
     "default": {
         "CONFIG": {
-            "hosts": [('0.0.0.0', 6379)],
+            "hosts": [(os.environ.get('REDIS_HOST', '0.0.0.0'), 6379)],
         },
         "BACKEND": "channels_redis.core.RedisChannelLayer",
     },
@@ -91,7 +91,7 @@ CHANNEL_LAYERS = {
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        'NAME': os.environ.get('DB_PATH', os.path.join(BASE_DIR, 'db.sqlite3')),
     }
 }
 
@@ -135,8 +135,10 @@ USE_TZ = True
 STATIC_URL = '/static/'
 
 # Enable/disable threads
-THREAD__WIFI_MNGR = True
-THREAD__RF_MNGR = True
-THREAD__DEV_MNGR = True
+# APP_THREADS=0 switches them all off, for example to create the tables of an empty database
+APP_THREADS = os.environ.get('APP_THREADS', '1') == '1'
+THREAD__WIFI_MNGR = APP_THREADS
+THREAD__RF_MNGR = APP_THREADS
+THREAD__DEV_MNGR = APP_THREADS
 
 CHANNEL_GROUP_NAME = 'base'
